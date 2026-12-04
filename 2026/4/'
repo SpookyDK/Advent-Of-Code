@@ -1,0 +1,45 @@
+#include "stdint.h"
+#include "stdio.h"
+
+static char input[] = "input.txt";
+
+int main() {
+    FILE *fptr = fopen(input, "r");
+    if (fptr == NULL) {
+        printf("Failed to open file %s\n", input);
+        return 1;
+    }
+
+    uint32_t max_letters = 0;
+    uint32_t instructions = 0;
+    char letter = 0, char buffer[256];
+    while (fgets(buffer, 256, fptr)) {
+        uint32_t index = 0;
+        uint32_t unknown = 0;
+        uint32_t known = 0;
+        char letter = 0;
+        while (buffer[index] != '\n') {
+            if (buffer[index] == '?') {
+                unknown += 1;
+            } else {
+                letter = buffer[index];
+                known += 1;
+            }
+            index += 1;
+        }
+        uint32_t length = index;
+        // Solves all the simple ones
+        if (known == 1 || known == 0) {
+            instructions += 1;
+            continue;
+        }
+        if (known > max_letters) {
+            max_letters = known;
+        }
+
+        // now to the complex ones
+        //
+    }
+    printf("read %d lines\n", instructions);
+    printf("max %d letter\n", max_letters);
+}
